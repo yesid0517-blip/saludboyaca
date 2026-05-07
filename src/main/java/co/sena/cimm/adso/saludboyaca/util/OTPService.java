@@ -14,7 +14,7 @@ public class OTPService {
     private static final String EMAIL_PASS =
     System.getenv("EMAIL_PASS") != null
     ? System.getenv("EMAIL_PASS")
-    : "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";
+    : "";
     private static final int OTP_LONGITUD = 6;
     private static final long OTP_EXPIRA_MS = 5 * 60 * 1000;
 
