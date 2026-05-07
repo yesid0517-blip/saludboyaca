@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+         https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>SaludBoyacá — Gestión de Citas Médicas</display-name>
+
+    <!-- Configuración i18n — idioma por defecto: español -->
+    <context-param>
+        <param-name>javax.servlet.jsp.jstl.fmt.localizationContext</param-name>
+        <param-value>messages</param-value>
+    </context-param>
+    <context-param>
+        <param-name>javax.servlet.jsp.jstl.fmt.fallbackLocale</param-name>
+        <param-value>es</param-value>
+    </context-param>
+
+    <!-- ══ FILTERS ════════════════════════════════════════════════ -->
+
+    <!-- LocaleFilter: detecta ?lang=XX en TODAS las URLs -->
+    <!-- Nota: LocaleFilter usa @WebFilter — no necesita registro aquí -->
+    <!-- pero AuthFilter sí necesita web.xml para control explícito de rutas -->
+
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>co.sena.cimm.adso.saludboyaca.util.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/dashboard</url-pattern>
+        <url-pattern>/pacientes</url-pattern>
+        <url-pattern>/citas</url-pattern>
+        <url-pattern>/horarios</url-pattern>
+        <url-pattern>/usuarios</url-pattern>
+        <!-- /login, /otp y /consulta-cita NO están aquí — son rutas públicas -->
+    </filter-mapping>
+
+    <!-- ══ SERVLETS ═══════════════════════════════════════════════ -->
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>co.sena.cimm.adso.saludboyaca.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>OTPServlet</servlet-name>
+        <servlet-class>co.sena.cimm.adso.saludboyaca.servlet.OTPServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OTPServlet</servlet-name>
+        <url-pattern>/otp</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>co.sena.cimm.adso.saludboyaca.servlet.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>co.sena.cimm.adso.saludboyaca.servlet.DashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PacienteServlet</servlet-name>
+        <servlet-class>co.sena.cimm.adso.saludboyaca.servlet.PacienteServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PacienteServlet</servlet-name>
+        <url-pattern>/pacientes</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CitaServlet</servlet-name>
+        <servlet-class>co.sena.cimm.adso.saludboyaca.servlet.CitaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CitaServlet</servlet-name>
+        <url-pattern>/citas</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ConsultaCitaServlet</servlet-name>
+        <servlet-class>co.sena.cimm.adso.saludboyaca.servlet.ConsultaCitaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ConsultaCitaServlet</servlet-name>
+        <url-pattern>/consulta-cita</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══ CONFIGURACIÓN GENERAL ══════════════════════════════════ -->
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/views/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/views/error.jsp</location>
+    </error-page>
+
+</web-app>
